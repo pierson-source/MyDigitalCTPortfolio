@@ -6,96 +6,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C++ Digital Portfolio</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
-  color: #222;
-}
-
-header {
-  background: #222;
-  color: white;
-  text-align: center;
-  padding: 35px 20px;
-}
-
-header h1 {
-  margin: 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.gallery img {
-  width: 100%;
-  height: 300px;
-  object-fit: contain;
-  background: white;
-  padding: 10px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-  transition: transform 0.3s;
-}
-
-.gallery img:hover {
-  transform: scale(1.02);
-}
-
-footer {
-  background: #222;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  margin-top: 30px;
-}
-
-@media (max-width: 600px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
+header{background:#222;color:white;text-align:center;padding:35px 20px}
+header h1{margin:0}
+.container{max-width:1200px;margin:auto;padding:35px 20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.gallery img{width:100%;height:300px;object-fit:contain;background:white;padding:10px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1);transition:transform .3s;display:block}
+.gallery img:hover{transform:scale(1.02)}
+footer{background:#222;color:white;text-align:center;padding:20px;margin-top:30px}
+@media(max-width:600px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>C++ Activities</h1>
+<h1>C++ Activities</h1>
 </header>
 
 <main class="container">
-  <div class="gallery">
-
-    <img src="images/worksheet1.webp" alt="C++ Activity 1">
-    <img src="images/worksheet2.webp" alt="C++ Activity 2">
-    <img src="images/worksheet3.webp" alt="C++ Activity 3">
-    <img src="images/worksheet4.webp" alt="C++ Activity 4">
-    <img src="images/worksheet5.webp" alt="C++ Activity 5">
-    <img src="images/worksheet6.webp" alt="C++ Activity 6">
-    <img src="images/worksheet7.webp" alt="C++ Activity 7">
-    <img src="images/worksheet8.webp" alt="C++ Activity 8">
-    <img src="images/worksheet9.webp" alt="C++ Activity 9">
-    <img src="images/worksheet10.webp" alt="C++ Activity 10">
-
-  </div>
+<div class="gallery">
+<img src="images/worksheet1.webp" alt="C++ Activity 1" loading="lazy">
+<img src="images/worksheet2.webp" alt="C++ Activity 2" loading="lazy">
+<img src="images/worksheet3.webp" alt="C++ Activity 3" loading="lazy">
+<img src="images/worksheet4.webp" alt="C++ Activity 4" loading="lazy">
+<img src="images/worksheet5.webp" alt="C++ Activity 5" loading="lazy">
+<img src="images/worksheet6.webp" alt="C++ Activity 6" loading="lazy">
+<img src="images/worksheet7.webp" alt="C++ Activity 7" loading="lazy">
+<img src="images/worksheet8.webp" alt="C++ Activity 8" loading="lazy">
+<img src="images/worksheet9.webp" alt="C++ Activity 9" loading="lazy">
+<img src="images/worksheet10.webp" alt="C++ Activity 10" loading="lazy">
+</div>
 </main>
 
 <footer>
-  <p>My Portfolio</p>
+<p>My Portfolio</p>
 </footer>
 
 </body>

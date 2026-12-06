@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f4f4;color:#222}
+header{text-align:center;padding:35px;background:#222;color:white}
+header h1{margin:0 0 10px}
+.add{display:inline-block;margin-top:15px;padding:12px 20px;background:#00a86b;color:white;border-radius:6px;cursor:pointer}
+input{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:30px;max-width:1200px;margin:auto}
+.card{position:relative;background:white;padding:10px;border-radius:10px;box-shadow:0 3px 10px #bbb}
+.card img{width:100%;height:300px;object-fit:contain;display:block;border-radius:7px}
+.remove{position:absolute;right:15px;top:15px;border:0;border-radius:50%;background:#e63946;color:white;width:30px;height:30px;font-size:18px;cursor:pointer}
+.empty{text-align:center;color:#777;grid-column:1/-1}
+</style>
+</head>
+<body>
+<header>
+<h1>My Digital CT Portfolio</h1>
+<p>My Activities will be shown below</p>
+<label class="add" for="images">＋ Add Images</label>
+<input id="images" type="file" accept="image/*" multiple>
+</header>
+<main class="gallery" id="gallery">
+<p class="empty">No images added yet.</p>
+</main>
+<script>
+const input=document.getElementById("images");
+const gallery=document.getElementById("gallery");
+let db;
+const request=indexedDB.open("PortfolioDB",1);
+request.onupgradeneeded=()=>{
+db=request.result;
+db.createObjectStore("images",{keyPath:"id",autoIncrement:true});
+};
+request.onsuccess=()=>{
+db=request.result;
+loadImages();
+};
+request.onerror=()=>{
+alert("Unable to open image storage.");
+};
+function loadImages(){
+const transaction=db.transaction("images","readonly");
+const store=transaction.objectStore("images");
+store.getAll().onsuccess=(event)=>{
+gallery.innerHTML="";
+const images=event.target.result;
+if(images.length===0){
+showEmpty();
+return;
+}
+images.forEach(image=>createCard(image.id,image.data));
+};
+}
+function showEmpty(){
+gallery.innerHTML='<p class="empty">No images added yet.</p>';
+}
+function createCard(id,data){
+const url=URL.createObjectURL(data);
+const card=document.createElement("div");
+card.className="card";
+const img=document.createElement("img");
+img.src=url;
+img.alt="Portfolio image";
+const remove=document.createElement("button");
+remove.className="remove";
+remove.textContent="×";
+remove.title="Remove image";
+remove.onclick=()=>{
+const transaction=db.transaction("images","readwrite");
+transaction.objectStore("images").delete(id);
+transaction.oncomplete=()=>{
+URL.revokeObjectURL(url);
+card.remove();
+if(!gallery.querySelector(".card"))showEmpty();
+};
+};
+card.appendChild(img);
+card.appendChild(remove);
+gallery.appendChild(card);
+}
+input.onchange=()=>{
+const files=[...input.files];
+if(!files.length)return;
+const transaction=db.transaction("images","readwrite");
+const store=transaction.objectStore("images");
+files.forEach(file=>{
+if(file.type.startsWith("image/")){
+store.add({data:file});
+}
+});
+transaction.oncomplete=()=>{
+loadImages();
+input.value="";
+};
+transaction.onerror=()=>{
+alert("Unable to save images.");
+input.value="";
+};
+};
+</script>
+</body>
+</html>
